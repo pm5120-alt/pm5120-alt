@@ -1,0 +1,54 @@
+name: Restore portfolio cafe photo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/portfolio-photos/cafe-upload/part-07.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rebuild the full-resolution WebP
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import base64
+
+          upload = Path("assets/portfolio-photos/cafe-upload")
+          parts = sorted(upload.glob("part-*.txt"))
+          if len(parts) != 7:
+              raise SystemExit(f"Expected 7 photo parts, found {len(parts)}")
+
+          encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
+          image = base64.b64decode(encoded, validate=True)
+          if image[:4] != b"RIFF" or image[8:12] != b"WEBP":
+              raise SystemExit("Uploaded data is not a WebP image")
+          if int.from_bytes(image[4:8], "little") + 8 != len(image):
+              raise SystemExit("WebP payload is incomplete")
+
+          target = Path("assets/portfolio-photos/desk-build.webp")
+          target.write_bytes(image)
+          print(f"Restored {target}: {len(image)} bytes")
+          PY
+
+      - name: Commit replacement and remove transfer parts
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/portfolio-photos/desk-build.webp
+          git rm -f assets/portfolio-photos/cafe-upload/part-*.txt
+          git commit -m "Replace CURIOSITY photo with cafe portrait"
+          git push origin HEAD:main
