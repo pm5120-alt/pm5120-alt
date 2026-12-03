@@ -1,16 +1,16 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/pm5120-alt/pm5120-alt/main/assets/profile-banner.svg" alt="Priyanshu Mishra — Full-stack developer and AI & ML student" width="100%" />
+  <img src="https://raw.githubusercontent.com/pm5120-alt/pm5120-alt/main/assets/profile-banner.gif" alt="Priyanshu Mishra — Full-stack developer and AI & ML student" width="100%" />
 </div>
 
 <div align="center">
 
-[LinkedIn](https://www.linkedin.com/in/priyanshu-mishra-a3861a3a1/) · [GitHub projects](https://github.com/pm5120-alt?tab=repositories) · [StudyForge AI — live app](https://studyforge-ai-blush.vercel.app/)
+[LinkedIn](https://www.linkedin.com/in/priyanshu-mishra-a3861a3a1/) · [Portfolio — live](https://pm5120-alt.github.io/pm5120-alt/) · [GitHub projects](https://github.com/pm5120-alt?tab=repositories) · [StudyForge AI — live app](https://studyforge-ai-blush.vercel.app/)
 
 </div>
 
 ## 👋 About
 
-I'm **Priyanshu Mishra**, a second-year **B.Tech Computer Science & Engineering student specializing in Artificial Intelligence and Machine Learning** at **SRM Institute of Science and Technology, Kattankulathur** (Batch of 2029). My first-year CGPA is **8.53**.
+I'm **Priyanshu Mishra**, a second-year **B.Tech Computer Science & Engineering student specializing in Artificial Intelligence and Machine Learning** at **SRM Institute of Science and Technology, Kattankulathur** (Batch of 2029).
 
 I enjoy building practical full-stack applications and learning through projects in AI/ML, computer vision, and immersive web experiences.
 
@@ -28,7 +28,7 @@ I enjoy building practical full-stack applications and learning through projects
 | --- | --- | --- |
 | **StudyForge AI** | Study assistant with study chat, planner, PDF notes, and presentation sections. | [Live app](https://studyforge-ai-blush.vercel.app/) · [Source](https://github.com/pm5120-alt/studyforge-ai) |
 | **CampusPulse AI / CampusIQ** | Team Ultron campus-intelligence prototype with energy monitoring and forecasting, anomaly detection, occupancy-aware recommendations, dashboards, and predictive-maintenance insights. The PS6 occupancy flow uses simulated data; it is not connected to or controlling real equipment. | [Source](https://github.com/pm5120-alt/campuspulse-ai-ultron-ps6) |
-| **PAWS PROTECT** | Team-led AR/VR rabies-awareness learning experience with 3D scenes, quizzes, missions, progress tracking, and five-language support. | Paws for Protection hackathon project |
+| **PAWS PROTECT** | Team-led multilingual AR/VR rabies-awareness learning experience with 3D scenes, quizzes, missions, and progress tracking. | [Live demo](https://pm5120-alt.github.io/PAWS-PROTECT/) · [Source](https://github.com/pm5120-alt/PAWS-PROTECT) |
 | **LEADFORGE** | Team project exploring Agentic AI for lead generation and smarter sales workflows through AI-powered sales intelligence. | The Industry Games 2026 |
 | **Gesture Paint AI** | Hand-landmark tracking and gesture-based virtual painting with Python, OpenCV, and MediaPipe. | [Source](https://github.com/pm5120-alt/gesture-paint-ai) |
 | **FitForge AI** | Fitness and nutrition calculator for BMI/BMR, calorie and macro estimates, water guidance, and meal suggestions. | [Source](https://github.com/pm5120-alt/FitForgeAI) |
@@ -36,7 +36,7 @@ I enjoy building practical full-stack applications and learning through projects
 | **BookMySeat** | Django movie-ticket booking application with discovery, seat reservations, payment/refund workflows, reviews, admin analytics, and ticket delivery. | [Source](https://github.com/pm5120-alt/bookmyseat) |
 | **Campus Lost & Found** | Python desktop app for lost-item reporting, possible matches, ownership claims, and administrator review. | [Source](https://github.com/pm5120-alt/campus-lost-and-found) |
 
-*StudyForge AI is the live deployment listed above. Other links point to source repositories or hackathon projects; they are not presented as live deployments.*
+*Live demos are linked for StudyForge AI and PAWS PROTECT. Other entries link to their source repositories or identify hackathon work; they are not labeled as live apps.*
 
 ## 🏅 Hackathons & experience
 
