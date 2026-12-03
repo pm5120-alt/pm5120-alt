@@ -40,6 +40,7 @@ jobs:
           const campusIndex = html.indexOf("CampusPulse AI");
           const checks = [
             ["Legacy driving scene removed", !html.includes("three.module.js") && !html.includes('id="joystick"') && !html.includes('id="mobile-sprint"')],
+            ["Portrait image reference and asset", html.includes("assets/priyanshu-portrait.jpg") && fs.existsSync("assets/priyanshu-portrait.jpg")],
             ["PAWS PROTECT is featured first", pawsIndex >= 0 && campusIndex > pawsIndex],
             ["CampusPulse AI is featured second", campusIndex > pawsIndex],
             ["YourTube Lab live link", html.includes("https://yourtube-g1so.onrender.com/")],
