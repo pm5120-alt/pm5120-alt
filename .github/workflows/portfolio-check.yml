@@ -1,0 +1,47 @@
+name: Portfolio validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/portfolio-check.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract and syntax-check the interactive scene
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
+          if (!match) throw new Error("Interactive Three.js module was not found.");
+          fs.writeFileSync("/tmp/portfolio-scene.mjs", match[1]);
+          const checks = [
+            ["Three.js scene", html.includes("three.module.js")],
+            ["Mobile joystick", html.includes('id="joystick"')],
+            ["Touch boost", html.includes('id="mobile-sprint"')],
+            ["PAWS PROTECT featured first", html.indexOf("PROJECT / 01 · TOP FEATURE") < html.indexOf("PROJECT / 02 · SECOND FEATURE")],
+            ["CampusPulse featured second", html.includes("PROJECT / 02 · SECOND FEATURE")],
+            ["YourTube live link", html.includes("https://yourtube-g1so.onrender.com/")],
+            ["BookMySeat live link", html.includes("https://bookmyseat-demo-drmf.onrender.com/")]
+          ];
+          for (const [name, ok] of checks) {
+            console.log((ok ? "PASS " : "FAIL ") + name);
+            if (!ok) process.exitCode = 1;
+          }
+          NODE
+          node --check --input-type=module < /tmp/portfolio-scene.mjs
