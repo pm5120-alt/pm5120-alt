@@ -211,7 +211,7 @@
     .journey-memory p { margin: 5px 0 0; color: #727b72; font-size: 11px; line-height: 1.6; }
     .photo-interlude { padding-top: 82px; }
     .photo-interlude-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 46px); padding: 16px; border: 1px solid var(--line); border-radius: 26px; background: var(--paper-2); }
-    .photo-interlude-card img { display: block; width: min(100%, 390px); height: 340px; justify-self: center; object-fit: cover; object-position: center 42%; border-radius: 18px; }
+    .photo-interlude-card img { display: block; width: min(100%, 390px); height: auto; max-height: 520px; justify-self: center; object-fit: contain; object-position: center; border-radius: 18px; }
     .photo-interlude-copy { padding: clamp(10px, 2vw, 24px); }
     .photo-interlude-copy h2 { max-width: 480px; margin: 13px 0 12px; font-size: clamp(30px, 4vw, 48px); line-height: 1; letter-spacing: -.065em; font-weight: 600; }
     .photo-interlude-copy p { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
@@ -270,7 +270,6 @@
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
       .about-intro { position: static; }
       .photo-break-visual { width: min(100%, 390px); }
-      .photo-interlude-card img { height: 300px; }
     }
     @media (max-width: 680px) {
       .wrap { width: min(var(--max), calc(100% - 30px)); }
@@ -308,7 +307,7 @@
       .journey-memory { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; }
       .journey-memory img { width: 86px; height: 98px; }
       .photo-interlude { padding-top: 60px; }
-      .photo-interlude-card img { width: min(100%, 390px); height: 285px; }
+      .photo-interlude-card img { width: min(100%, 390px); height: auto; max-height: none; }
       .photo-interlude-copy { padding: 8px 5px 12px; }
       .fact { padding: 13px; }
       .skill-group { grid-template-columns: 1fr; gap: 9px; }
@@ -504,13 +503,13 @@
         </div>
         <div class="photo-break reveal">
           <div class="photo-break-visual">
-            <img src="assets/portfolio-photos/desk-build.webp" alt="Priyanshu posing beside his laptop and study desk" loading="lazy" decoding="async">
-            <span class="photo-break-stamp">OFF THE SCREEN / 001</span>
+            <img src="assets/portfolio-photos/desk-build.webp" alt="Priyanshu striking a playful flex pose beside his study desk" loading="lazy" decoding="async">
+            <span class="photo-break-stamp">CURIOSITY / 001</span>
           </div>
           <div class="photo-break-copy">
-            <span class="eyebrow">Between builds</span>
-            <h3>Not every good idea starts inside an editor.</h3>
-            <p>A glimpse beyond the screen — study sessions, experiments, and the energy that goes into the next project.</p>
+            <span class="eyebrow">The person behind the projects</span>
+            <h3>“I learn by building — and by figuring out what breaks.”</h3>
+            <p>From classroom notes to late project iterations, I like turning curiosity into something real: a small experiment, a working feature, then the polish that makes it useful.</p>
           </div>
         </div>
       </div>
@@ -521,7 +520,7 @@
         <div class="about-intro reveal">
           <span class="eyebrow">A little about me</span>
           <h2>Curious by nature.<br><span>Builder by habit.</span></h2>
-          <p>I'm studying Computer Science and Engineering with an AI &amp; ML specialisation at SRM Institute of Science and Technology, Kattankulathur. I learn best by building: trying an idea, finding the edge cases, and improving the product until the pieces work together.</p>
+          <p>I'm a B.Tech CSE student specialising in AI &amp; ML at SRMIST Kattankulathur. I enjoy practical AI/ML, computer vision, and full-stack engineering. I learn by building: taking a rough idea to a working product, testing edge cases, and improving the details until it feels genuinely useful.</p>
           <div class="about-facts">
             <div class="fact"><small>Degree</small><strong>B.Tech · CSE (AI/ML)</strong></div>
             <div class="fact"><small>University</small><strong>SRMIST · KTR</strong></div>
@@ -549,8 +548,8 @@
               <div class="timeline-item"><div class="timeline-date">2025–Present</div><div class="timeline-copy"><strong>B.Tech CSE (AI/ML) · SRMIST</strong><p>Developing core computer science foundations while building practical projects in software and applied AI.</p></div></div>
             </div>
             <div class="journey-memory">
-              <img src="assets/portfolio-photos/campus-moment.webp" alt="Priyanshu at an indoor gathering" loading="lazy" decoding="async">
-              <div><small>Outside the code</small><strong>A moment in the crowd.</strong><p>Some of the best learning happens around people, not just screens.</p></div>
+              <img src="assets/portfolio-photos/campus-moment.webp" alt="Priyanshu at an indoor event, looking toward the stage" loading="lazy" decoding="async">
+              <div><small>The people behind the progress</small><strong>Good ideas get better when shared.</strong><p>Hackathons and team projects have taught me to listen, test ideas early, and build with people who see the problem differently.</p></div>
             </div>
           </div>
         </div>
@@ -560,11 +559,11 @@
     <section class="photo-interlude" aria-label="A moment between projects">
       <div class="wrap">
         <div class="photo-interlude-card reveal">
-          <img src="assets/portfolio-photos/window-pause.webp" alt="Priyanshu looking out through a large arched window" loading="lazy" decoding="async">
+          <img src="assets/portfolio-photos/window-pause.webp" alt="Priyanshu looking out across the campus through an arched window" loading="lazy" decoding="async">
           <div class="photo-interlude-copy">
             <span class="eyebrow">A little perspective</span>
-            <h2>Step back. Look further. Build better.</h2>
-            <p>There’s a world outside the screen — and plenty of ideas worth bringing back to it.</p>
+            <h2>“Step back. Look further. Build better.”</h2>
+            <p>I try to make space to think beyond the next line of code. A fresh perspective can turn a stuck problem into a clearer question — and a better next step.</p>
           </div>
         </div>
       </div>
