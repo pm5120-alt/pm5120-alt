@@ -40,7 +40,10 @@ jobs:
           const campusIndex = html.indexOf("CampusPulse AI");
           const checks = [
             ["Legacy driving scene removed", !html.includes("three.module.js") && !html.includes('id="joystick"') && !html.includes('id="mobile-sprint"')],
-            ["Portrait image reference and asset", html.includes("assets/priyanshu-portrait.jpg") && fs.existsSync("assets/priyanshu-portrait.jpg")],
+            ["Four scattered photos referenced", ["assets/portfolio-photos/portrait-campus.webp","assets/portfolio-photos/desk-build.webp","assets/portfolio-photos/campus-moment.webp","assets/portfolio-photos/window-pause.webp"].every((path) => html.includes(path))],
+            ["Four scattered photo assets exist", ["assets/portfolio-photos/portrait-campus.webp","assets/portfolio-photos/desk-build.webp","assets/portfolio-photos/campus-moment.webp","assets/portfolio-photos/window-pause.webp"].every((path) => fs.existsSync(path))],
+            ["Photos are placed in separate sections", html.includes('class="photo-break') && html.includes('class="journey-memory"') && html.includes('class="photo-interlude-card')],
+
             ["PAWS PROTECT is featured first", pawsIndex >= 0 && campusIndex > pawsIndex],
             ["CampusPulse AI is featured second", campusIndex > pawsIndex],
             ["YourTube Lab live link", html.includes("https://yourtube-g1so.onrender.com/")],
