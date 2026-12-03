@@ -21,29 +21,43 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Extract and syntax-check the interactive scene
+      - name: Validate portfolio markup and scripts
         shell: bash
         run: |
           node <<'NODE'
           const fs = require("node:fs");
           const html = fs.readFileSync("index.html", "utf8");
-          const open = '<script type="module">';
-          const start = html.indexOf(open);
-          const end = html.indexOf("</script>", start + open.length);
-          if (start < 0 || end < 0) throw new Error("Interactive Three.js module was not found.");
-          fs.writeFileSync("/tmp/portfolio-scene.mjs", html.slice(start + open.length, end));
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map((match) => match[1])
+            .filter((script) => script.trim().length > 0);
+
+          if (scripts.length === 0) throw new Error("No inline JavaScript was found.");
+          scripts.forEach((script, index) => {
+            fs.writeFileSync("/tmp/portfolio-inline-" + index + ".js", script);
+          });
+
+          const pawsIndex = html.indexOf("PAWS PROTECT");
+          const campusIndex = html.indexOf("CampusPulse AI");
           const checks = [
-            ["Three.js scene", html.includes("three.module.js")],
-            ["Mobile joystick", html.includes('id="joystick"')],
-            ["Touch boost", html.includes('id="mobile-sprint"')],
-            ["PAWS PROTECT featured first", html.indexOf("PROJECT / 01 · TOP FEATURE") < html.indexOf("PROJECT / 02 · SECOND FEATURE")],
-            ["CampusPulse featured second", html.includes("PROJECT / 02 · SECOND FEATURE")],
-            ["YourTube live link", html.includes("https://yourtube-g1so.onrender.com/")],
-            ["BookMySeat live link", html.includes("https://bookmyseat-demo-drmf.onrender.com/")]
+            ["Legacy driving scene removed", !html.includes("three.module.js") && !html.includes('id="joystick"') && !html.includes('id="mobile-sprint"')],
+            ["PAWS PROTECT is featured first", pawsIndex >= 0 && campusIndex > pawsIndex],
+            ["CampusPulse AI is featured second", campusIndex > pawsIndex],
+            ["YourTube Lab live link", html.includes("https://yourtube-g1so.onrender.com/")],
+            ["BookMySeat live link", html.includes("https://bookmyseat-demo-drmf.onrender.com/")],
+            ["PAWS PROTECT source link", html.includes("https://github.com/pm5120-alt/PAWS-PROTECT")],
+            ["CampusPulse AI source link", html.includes("https://github.com/pm5120-alt/campuspulse-ai-ultron-ps6")],
+            ["Mobile navigation present", html.includes('class="menu-toggle"') && html.includes("@media (max-width: 680px)")],
+            ["Reduced-motion support present", html.includes("prefers-reduced-motion: reduce")],
+            ["Accessible main landmark present", html.includes('<main id="main">')]
           ];
+
           for (const [name, ok] of checks) {
             console.log((ok ? "PASS " : "FAIL ") + name);
             if (!ok) process.exitCode = 1;
           }
+          if (process.exitCode) process.exit(process.exitCode);
+          console.log("Found " + scripts.length + " inline script block(s).");
           NODE
-          node --check --input-type=module < /tmp/portfolio-scene.mjs
+          for script in /tmp/portfolio-inline-*.js; do
+            node --check "$script"
+          done
