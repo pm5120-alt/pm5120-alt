@@ -79,25 +79,17 @@
     .hero-note span { display: inline-flex; align-items: center; gap: 7px; }
     .hero-note span::before { content: "/"; color: var(--mint); }
 
-    .build-card { position: relative; width: 100%; max-width: 420px; margin-inline: auto; padding: 22px; border: 1px solid #ffffff25; border-radius: 25px; background: linear-gradient(145deg, #ffffff13, #ffffff05); box-shadow: 0 30px 90px #0005; transform: rotate(1.4deg); }
-    .build-card::before { content: ""; position: absolute; inset: 11px; border: 1px solid #c9f86a15; border-radius: 17px; pointer-events: none; }
-    .build-card-head { display: flex; justify-content: space-between; align-items: center; color: #9eaa9e; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
-    .window-dots { display: flex; gap: 5px; }
-    .window-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #83917f; }
-    .window-dots i:first-child { background: #c9f86a; }
-    .diagram { position: relative; height: 292px; display: grid; place-items: center; margin: 8px 0 2px; }
-    .diagram-lines { position: absolute; inset: 15px 0 0; width: 100%; height: 260px; overflow: visible; }
-    .diagram-ring { position: absolute; width: 174px; height: 174px; border: 1px solid #c9f86a3b; border-radius: 50%; box-shadow: 0 0 0 21px #c9f86a08, 0 0 0 42px #c9f86a05; }
-    .diagram-core { position: relative; z-index: 2; width: 118px; height: 118px; display: grid; place-items: center; border-radius: 31px; color: var(--dark); background: radial-gradient(circle at 30% 20%, #f1ffd6, #c9f86a 62%, #8eae3e); box-shadow: 0 0 65px #c9f86a35; transform: rotate(-7deg); }
-    .diagram-core span { font: 700 26px var(--mono); letter-spacing: -.12em; transform: rotate(7deg); }
-    .diagram-node { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #ffffff24; border-radius: 12px; background: #1d2a21eF; color: #dbe6d9; font: 10px var(--mono); letter-spacing: .045em; box-shadow: 0 10px 28px #0004; }
-    .diagram-node b { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; background: #c9f86a1e; color: var(--mint); font-size: 10px; }
-    .node-a { left: 0; top: 29px; }
-    .node-b { right: 0; top: 52px; }
-    .node-c { left: 3px; bottom: 28px; }
-    .node-d { right: 0; bottom: 18px; }
-    .build-card-foot { display: flex; justify-content: space-between; border-top: 1px solid #ffffff1c; padding-top: 15px; color: #aab6a9; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .build-card-foot b { color: var(--mint); font-weight: 500; }
+    .profile-card { position: relative; width: 100%; max-width: 360px; margin-inline: auto; padding: 19px; border: 1px solid #ffffff25; border-radius: 25px; background: linear-gradient(145deg, #ffffff13, #ffffff05); box-shadow: 0 30px 90px #0005; transform: rotate(1deg); transition: transform .3s ease, border-color .3s ease; }
+    .profile-card:hover { transform: rotate(0deg) translateY(-3px); border-color: #c9f86a55; }
+    .profile-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #aab6a9; font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .profile-status { display: inline-flex; align-items: center; gap: 7px; color: #cfe4c9; font-size: 8px; }
+    .profile-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .profile-photo-frame { position: relative; width: min(100%, 225px); aspect-ratio: 4 / 5; margin: 19px auto 17px; overflow: hidden; border: 5px solid #ffffff12; border-radius: 18px; background: #c6dff0; box-shadow: 0 18px 42px #0005; }
+    .profile-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+    .profile-caption { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid #ffffff1c; }
+    .profile-caption strong { display: block; color: #f3f7ed; font-size: 15px; letter-spacing: -.035em; }
+    .profile-caption span:not(.profile-monogram) { display: block; margin-top: 5px; color: #aab6a9; font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .profile-monogram { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #c9f86a4d; border-radius: 11px; color: var(--mint); font: 11px var(--mono); }
     .hero-bottom { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 34px; padding-top: 22px; border-top: 1px solid #ffffff20; }
     .hero-bottom-label { color: #8e9b90; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
     .hero-bottom-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
@@ -251,7 +243,7 @@
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
       .hero { padding: 42px; }
-      .build-card { max-width: 500px; margin: 18px 0 0; transform: none; }
+      .profile-card { max-width: 340px; margin: 18px 0 0; transform: none; }
       .hero-grid { min-height: auto; }
       .hero-bottom { align-items: flex-start; flex-direction: column; }
       .hero-bottom-list { justify-content: flex-start; }
@@ -275,18 +267,8 @@
       .hero-actions { display: grid; grid-template-columns: 1fr; }
       .hero-actions .btn { width: 100%; }
       .hero-note { gap: 10px 13px; font-size: 9px; }
-      .build-card { padding: 17px; }
-      .diagram { height: 252px; }
-      .diagram-lines { height: 225px; }
-      .diagram-ring { width: 142px; height: 142px; }
-      .diagram-core { width: 94px; height: 94px; border-radius: 26px; }
-      .diagram-core span { font-size: 22px; }
-      .diagram-node { padding: 8px 9px; font-size: 8px; }
-      .diagram-node b { width: 18px; height: 18px; }
-      .node-a { top: 21px; }
-      .node-b { top: 41px; }
-      .node-c { bottom: 17px; }
-      .node-d { bottom: 10px; }
+      .profile-card { max-width: 310px; padding: 16px; }
+      .profile-photo-frame { width: min(100%, 210px); margin-block: 15px; }
       section { padding-top: 78px; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
       .section-heading h2 { font-size: 42px; }
@@ -349,22 +331,15 @@
             <div class="hero-note"><span>Applied AI</span><span>Computer vision</span><span>Full-stack systems</span></div>
           </div>
 
-          <div class="build-card" aria-label="A simple illustration of the product-building process">
-            <div class="build-card-head"><span>Build loop / 001</span><span class="window-dots"><i></i><i></i><i></i></span></div>
-            <div class="diagram">
-              <svg class="diagram-lines" viewBox="0 0 400 260" fill="none" aria-hidden="true">
-                <path d="M73 58 L172 112 L325 68 M76 204 L173 145 L326 203" stroke="#c9f86a" stroke-opacity=".44" stroke-width="1.2" stroke-dasharray="4 6"/>
-                <path d="M172 112 L200 130 L173 145" stroke="#c9f86a" stroke-opacity=".3" stroke-width="1"/>
-                <circle cx="200" cy="130" r="80" stroke="#c9f86a" stroke-opacity=".18"/>
-              </svg>
-              <div class="diagram-ring"></div>
-              <div class="diagram-core"><span>PM/</span></div>
-              <div class="diagram-node node-a"><b>01</b> Problem</div>
-              <div class="diagram-node node-b"><b>02</b> Intelligence</div>
-              <div class="diagram-node node-c"><b>03</b> Engineering</div>
-              <div class="diagram-node node-d"><b>04</b> Product</div>
+          <div class="profile-card" aria-label="Portrait of Priyanshu Mishra">
+            <div class="profile-card-head"><span>Profile / 001</span><span class="profile-status"><i></i> Open to connect</span></div>
+            <div class="profile-photo-frame">
+              <img class="profile-photo" src="assets/priyanshu-portrait.jpg" alt="Portrait of Priyanshu Mishra" width="200" height="250" loading="eager" decoding="async">
             </div>
-            <div class="build-card-foot"><span>Think clearly. Build carefully.</span><b>Repeat ↗</b></div>
+            <div class="profile-caption">
+              <div><strong>Priyanshu Mishra</strong><span>CSE · AI &amp; Machine Learning</span></div>
+              <span class="profile-monogram" aria-hidden="true">PM/</span>
+            </div>
           </div>
         </div>
         <div class="hero-bottom">
