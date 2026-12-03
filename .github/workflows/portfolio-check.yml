@@ -27,9 +27,11 @@ jobs:
           node <<'NODE'
           const fs = require("node:fs");
           const html = fs.readFileSync("index.html", "utf8");
-          const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-          if (!match) throw new Error("Interactive Three.js module was not found.");
-          fs.writeFileSync("/tmp/portfolio-scene.mjs", match[1]);
+          const open = '<script type="module">';
+          const start = html.indexOf(open);
+          const end = html.indexOf("</script>", start + open.length);
+          if (start < 0 || end < 0) throw new Error("Interactive Three.js module was not found.");
+          fs.writeFileSync("/tmp/portfolio-scene.mjs", html.slice(start + open.length, end));
           const checks = [
             ["Three.js scene", html.includes("three.module.js")],
             ["Mobile joystick", html.includes('id="joystick"')],
