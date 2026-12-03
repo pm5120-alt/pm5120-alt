@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "assets/portfolio-photos/cafe-upload/part-07.txt"
+      - "assets/portfolio-photos/cafe-upload/part-06.txt"
 
 permissions:
   contents: write
@@ -28,8 +28,8 @@ jobs:
 
           upload = Path("assets/portfolio-photos/cafe-upload")
           parts = sorted(upload.glob("part-*.txt"))
-          if len(parts) != 7:
-              raise SystemExit(f"Expected 7 photo parts, found {len(parts)}")
+          if len(parts) != 6:
+              raise SystemExit(f"Expected 6 photo parts, found {len(parts)}")
 
           encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
           image = base64.b64decode(encoded, validate=True)
