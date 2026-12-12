@@ -642,5 +642,17 @@
       }
     })();
   </script>
+<script>
+if (!location.hash && !location.search.includes("classic") && (location.search.includes("drive") || !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+  document.documentElement.style.visibility="hidden"
+  window.addEventListener("error",()=>document.documentElement.style.visibility="",{once:true})
+  const drive=document.createElement("script")
+  drive.src="drive/game.js"
+  drive.onerror=()=>document.documentElement.style.visibility=""
+  document.body.append(drive)
+  setTimeout(()=>document.documentElement.style.visibility="",3500)
+}
+</script>
+<a href="?drive" id="drive-link" style="position:fixed;bottom:14px;right:14px;background:#16283b;color:white;padding:10px 16px;border-radius:25px;z-index:99;font:bold 14px sans-serif">Drive in 3D ↗</a>
 </body>
 </html>
