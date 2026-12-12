@@ -644,13 +644,16 @@
   </script>
 <script>
 if (!location.hash && !location.search.includes("classic") && (location.search.includes("drive") || !matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-  document.documentElement.style.visibility="hidden"
-  window.addEventListener("error",()=>document.documentElement.style.visibility="",{once:true})
+  const splash=document.createElement("div")
+  splash.id="drive-loading"
+  splash.style.cssText="position:fixed;inset:0;z-index:2147483646;background:#17283d;color:#fff9e9;display:grid;place-content:center;text-align:center;gap:16px;font:700 18px system-ui"
+  splash.innerHTML='<strong style="font-size:32px">Priyanshu Mishra</strong><progress aria-label="Loading island" style="margin:auto;accent-color:#ffc047"></progress><span role="status">Loading the island…</span><a href="?classic" style="color:#ffc047">Open classic view ↗</a>'
+  document.body.append(splash)
   const drive=document.createElement("script")
-  drive.src="drive/game.js"
-  drive.onerror=()=>document.documentElement.style.visibility=""
+  drive.src="drive/game.js?v=2"
+  drive.onerror=()=>splash.remove()
   document.body.append(drive)
-  setTimeout(()=>document.documentElement.style.visibility="",3500)
+  setTimeout(()=>splash.remove(),30000)
 }
 </script>
 <a href="?drive" id="drive-link" style="position:fixed;bottom:14px;right:14px;background:#16283b;color:white;padding:10px 16px;border-radius:25px;z-index:99;font:bold 14px sans-serif">Drive in 3D ↗</a>
