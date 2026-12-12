@@ -650,7 +650,7 @@ if (!location.hash && !location.search.includes("classic") && (location.search.i
   splash.innerHTML='<strong style="font-size:32px">Priyanshu Mishra</strong><progress aria-label="Loading island" style="margin:auto;accent-color:#ffc047"></progress><span role="status">Loading the island…</span><a href="?classic" style="color:#ffc047">Open classic view ↗</a>'
   document.body.append(splash)
   const drive=document.createElement("script")
-  drive.src="drive/game.js?v=2"
+  drive.src="drive/game.js?v=3"
   drive.onerror=()=>splash.remove()
   document.body.append(drive)
   setTimeout(()=>splash.remove(),30000)

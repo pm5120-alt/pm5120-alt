@@ -9,7 +9,7 @@ async function start() {
     ui = host.attachShadow({ mode: "open" });
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: false }),
     scene = new T.Scene(),
-    camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 180);
+    camera = new T.PerspectiveCamera(56, 1, 0.12, 195);
   const pi = Math.PI,
     sin = Math.sin,
     cos = Math.cos,
@@ -95,7 +95,47 @@ async function start() {
       z,
     );
   }
-  scene.background = new T.Color(0x39cfdb);
+  // The horizon is visible from the chase camera. Keep the sky centered on it.
+  scene.fog = new T.Fog(0xfff3d4, 24, 92);
+  const skyDome = new T.Mesh(
+    new T.SphereGeometry(165, 48, 32),
+    new T.ShaderMaterial({
+      side: T.BackSide,
+      depthWrite: false,
+      uniforms: {
+        zenith: { value: new T.Color(0x53baff) },
+        horizon: { value: scene.fog.color },
+      },
+      vertexShader:
+        "varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+      fragmentShader: `varying vec3 dir;
+uniform vec3 zenith,horizon;
+void main(){
+ vec3 d=normalize(dir);
+ gl_FragColor=vec4(mix(horizon,zenith,smoothstep(-.035,.34,d.y)),1.);
+ #include <colorspace_fragment>
+}`,
+    }),
+  );
+  scene.add(skyDome);
+  const clouds = new T.Group();
+  scene.add(clouds);
+  const cloudMat = new T.MeshBasicMaterial({ color: 0xfffdf4, fog: false });
+  const cloudMesh = new T.InstancedMesh(rock, cloudMat, 90);
+  const puff = new T.Object3D();
+  for (let i = 0; i < 90; i++) {
+    const n = Math.floor(i / 5),
+      a = 0.35 + n * 2.4 + ((i % 5) - 2) * 0.052;
+    puff.position.set(
+      100 * cos(a),
+      9 + 7 * (1 + sin(n * 7.42)) + 2 * cos((i % 5) - 2),
+      100 * sin(a),
+    );
+    puff.scale.set(7, 2 + 2 * (1 + cos((i % 5) - 2)), 6);
+    puff.updateMatrix();
+    cloudMesh.setMatrixAt(i, puff.matrix);
+  }
+  clouds.add(cloudMesh);
   const sky = new T.HemisphereLight(0xfff8ef, 0xb9caff, 1.87);
   scene.add(sky);
   const sun = put(scene, new T.DirectionalLight(0xffefce, 2.24), -16, 28, 12);
@@ -423,6 +463,20 @@ async function start() {
     }
     box(p, ink, 0, 4, 0, 7, 1.54, 0.22, 0.11);
     label(p, icon + "   " + title.toUpperCase(), 0, 4, 0.12, 6.9, 1.44);
+    label(p, title.toUpperCase(), 0, 4, -0.12, 6.9, 1.44).rotation.y = pi;
+    for (const side of [-1, 1]) {
+      label(
+        p,
+        title.toUpperCase(),
+        side * 4.013,
+        1.84,
+        0,
+        3.26,
+        0.91,
+        ink,
+      ).rotation.y = (side * pi) / 2;
+      box(p, 0x23445c, side * 4.007, 0.88, 0, 0.075, 0.68, 3);
+    }
     let ring = mesh(
       scene,
       new T.RingGeometry(2.21, 2.37, 48),
@@ -441,8 +495,19 @@ async function start() {
     for (let k of [-1, 1]) box(p, wood, k, 0.52, 0, 0.13, 1.1, 0.14);
     box(p, ink, 0, 1.22, 0, 4, 1.1, 0.2, 0.1);
     label(p, t, 0, 1.22, 0.105, 3.9, 1, ink, "#ffdb60");
-    p.rotation.x = -0.24;
-    solid(x, 4.3, 4, 0.3);
+    label(
+      p,
+      x > 0 ? "PROJECTS ↑" : "ABOUT ↑",
+      0,
+      1.22,
+      -0.108,
+      3.9,
+      1,
+      ink,
+      "#ffdb60",
+    ).rotation.y = pi;
+    p.rotation.y = x > 0 ? 1.02 : -1.02;
+    solid(x, 4.35, 1.8, 1.95);
   }
   // A timber pier with a physical exhibit for each portfolio entry.
   const exhibits = [...document.querySelectorAll("#work article")].map(
@@ -591,6 +656,7 @@ async function start() {
   scene.traverse((o) => {
     if (
       !o.isMesh ||
+      o.isInstancedMesh ||
       ![cube, rock].includes(o.geometry) ||
       boats.some((b) => o.parent === b) ||
       cones.some((c) => o.parent === c.p)
@@ -611,6 +677,18 @@ async function start() {
     batch.receiveShadow = true;
     scene.add(batch);
   }
+  // Cut away tall scenery between the follow camera and the bumper.
+  // The angled plane stays above the road even when the car jumps.
+  renderer.localClippingEnabled = true;
+  const sight = new T.Plane(),
+    aboveRoad = new T.Plane(new T.Vector3(0, -1, 0), 0.15);
+  scene.traverse((o) => {
+    if (!o.isMesh || o === cloudMesh || o === skyDome) return;
+    for (const m of [o.material].flat()) {
+      m.clippingPlanes = [sight, aboveRoad];
+      m.clipIntersection = true;
+    }
+  });
   const car = group(),
     body = group(car),
     wheels = [];
@@ -655,6 +733,28 @@ async function start() {
       box(wheel, gold, 0, 0, 0.28 * s, 0.17, 0.074, 0.02);
     }
   }
+  // Rear details visible from the driver's chase view.
+  box(body, ink, -1.946, 1, 0, 0.07, 0.32, 0.83, 0.034);
+  label(
+    body,
+    "PM  5120",
+    -1.986,
+    1,
+    0,
+    0.76,
+    0.25,
+    0xfff7da,
+    "#14253d",
+  ).rotation.y = -pi / 2;
+  box(body, paint, -1.48, 1.97, 0, 0.41, 0.09, 1.87, 0.04);
+  const brakeLight = new T.MeshBasicMaterial({ color: 0xcc2419 });
+  box(body, brakeLight, -1.642, 1.938, 0, 0.04, 0.08, 0.68);
+  for (const sign of [-1, 1]) {
+    box(body, ink, -1.939, 0.993, 0.649 * sign, 0.045, 0.34, 0.477, 0.022);
+    box(body, brakeLight, -1.97, 1, 0.649 * sign, 0.04, 0.235, 0.407, 0.018);
+    box(body, white, -1.995, 0.985, 0.747 * sign, 0.024, 0.062, 0.135);
+    box(body, white, -1.62, 1.278, 0.31 * sign, 0.54, 0.015, 0.27);
+  }
   const shadow = mesh(
     scene,
     new T.PlaneGeometry(4.8, 2.9),
@@ -688,6 +788,9 @@ async function start() {
   headlight.target = group(car, 9, 0, 0);
   let night = false;
   function lighting() {
+    scene.fog.color.set(night ? 0x444483 : 0xfff3d4);
+    skyDome.material.uniforms.zenith.value.set(night ? 0x101332 : 0x53baff);
+    cloudMat.color.set(night ? 0x414274 : 0xfffdf4);
     sky.color.set(night ? 0x738edf : 0xfff8ef);
     sky.groundColor.set(night ? 0x765096 : 0xb9caff);
     sky.intensity = night ? 0.95 : 1.87;
@@ -727,7 +830,7 @@ button:active,.pressed{transform:translateY(2px);background:#ffd353}
 .dark{background:#17283d;color:#fff9e9}kbd{font:bold 13px Arial;border-radius:6px;background:#fff9e9;color:#192945;padding:5px 7px}
 .keys{gap:18px;font-size:13px;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 .speed{font-size:23px;gap:7px;font-variant-numeric:tabular-nums}.speed small{font-size:11px}
-#enter{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);background:#ffd147;white-space:nowrap}
+#enter{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#ffd147;white-space:nowrap}
 [hidden]{display:none!important}
 dialog{padding:24px;width:min(450px,94vw);max-height:84dvh;background:#fffaee;color:inherit;border:0;border-radius:24px;overscroll-behavior:contain;touch-action:pan-y;user-select:text}
 dialog::backdrop{background:#10274588;backdrop-filter:blur(5px)}
@@ -746,7 +849,7 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
 .brand{font-size:14px;padding:0 12px;gap:7px}nav{gap:6px}.round,button{min-width:40px;min-height:40px}.round{width:40px}
 .keys,.speed,#reset,.maptext{display:none}.touch{display:flex;gap:7px;align-items:end}
 .touch button{width:54px;height:54px;font-size:23px;padding:0}.touch .jump{font-size:13px;width:48px;height:44px}
-.brand .flag{display:none}.brand{padding:0 9px;font-size:13px}#map{padding:0;width:40px;gap:0}#enter{bottom:28%}}
+.brand .flag{display:none}.brand{padding:0 9px;font-size:13px}#map{padding:0;width:40px;gap:0}#enter{top:22%}}
 @media(max-width:340px){#audio{display:none}}</style>
 <header><button class="brand" id="home"><i class="flag"></i>Priyanshu Mishra</button><nav>
 <button id="map" aria-label="Map">${icon("Map")}<span class="maptext">Map</span></button>
@@ -769,8 +872,8 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
     heading = 0,
     jump = false,
     near = null,
-    camX = 0,
-    camZ = 0,
+    chaseYaw = 0,
+    chaseHeight = 0,
     time = 0,
     ac,
     osc,
@@ -791,8 +894,8 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
     heading = 0;
     enter.hidden = true;
     near = null;
-    camX = x;
-    camZ = z;
+    chaseYaw = chaseHeight = 0;
+    viewScale = 1;
     car.position.set(x, 0, z);
     dialog.close();
   }
@@ -1066,8 +1169,15 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
         d.scale.multiplyScalar(Math.exp(-5 * dt));
         d.visible = d.scale.x > 0.025;
       }
-    camX = T.MathUtils.damp(camX, pos.x + speed * cos(heading) * 0.14, 6, dt);
-    camZ = T.MathUtils.damp(camZ, pos.z - speed * sin(heading) * 0.14, 6, dt);
+    // Follow the shortest turn across ±pi without copying body roll or pitch.
+    const turn = heading - chaseYaw;
+    chaseYaw += Math.atan2(sin(turn), cos(turn)) * (1 - Math.exp(-8 * dt));
+    chaseHeight = T.MathUtils.damp(chaseHeight, Math.max(0, pos.y), 8, dt);
+    brakeLight.color.set(
+      keys.KeyB || keys.KeyS || keys.ArrowDown || keys.ControlLeft
+        ? 0xff5833
+        : 0xc72619,
+    );
   }
   let accumulator = step,
     viewScale = 1;
@@ -1090,7 +1200,7 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
       }
       viewScale = T.MathUtils.damp(
         viewScale,
-        remapClamp(Math.abs(speed), 0, 22, 1, 1.23),
+        remapClamp(Math.abs(speed), 0, 22, 1, 1.11),
         3,
         elapsed,
       );
@@ -1122,20 +1232,24 @@ header,footer{left:12px;right:12px}header{top:14px}footer{bottom:max(16px,env(sa
       Math.round(Math.abs(speed) * 3.6),
     ).padStart(2, "0");
     const ratio = innerWidth / innerHeight;
-    const w = Math.max(20.6, Math.min(38, ratio * 18.65)) * viewScale,
-      h = w / ratio;
-    Object.assign(camera, {
-      left: -w / 2,
-      right: w / 2,
-      top: h / 2,
-      bottom: -h / 2,
-    });
+    const portrait = clamp((1.2 - ratio) / 0.8, 0, 1);
+    const distance = (8.35 + 0.85 * portrait) * viewScale;
+    const height = 3.65 + 0.45 * portrait + chaseHeight * 0.72;
+    const { x, z } = car.position,
+      dx = cos(chaseYaw),
+      dz = -sin(chaseYaw);
+    sight.normal.set(dx, -0.68, dz).normalize();
+    sight.constant = -sight.normal.dot(car.position) + 3.3;
+    camera.aspect = ratio;
+    camera.fov = 54 + 17 * portrait + 28 * (viewScale - 1);
     camera.updateProjectionMatrix();
-    const z = camZ - (ratio < 1 ? 3 : 2.05);
-    camera.position.set(camX, 35, z + 44);
-    camera.lookAt(camX, 0, z);
-    sun.position.set(camX - 16, 28, camZ + 12);
-    sun.target.position.set(camX, 0, camZ);
+    camera.position.set(x - dx * distance, height, z - dz * distance);
+    camera.lookAt(x + dx * 5.5, 1.25 + chaseHeight * 0.52, z + dz * 5.5);
+    skyDome.position.copy(camera.position);
+    clouds.position.copy(camera.position);
+    clouds.rotation.y = time * 0.003;
+    sun.position.set(x - 16, 28, z + 12);
+    sun.target.position.set(x, 0, z);
     renderer.render(scene, camera);
     requestAnimationFrame(draw);
   }
