@@ -26,8 +26,10 @@ I enjoy building practical full-stack applications and learning through projects
 
 | Project | What it does | Links |
 | --- | --- | --- |
-| **PAWS PROTECT** | **Featured #1** · Team-led multilingual AR/VR rabies-awareness learning experience with 3D scenes, quizzes, missions, and progress tracking. | [Live demo](https://pm5120-alt.github.io/PAWS-PROTECT/) · [Source](https://github.com/pm5120-alt/PAWS-PROTECT) |
-| **CampusPulse AI / CampusIQ** | **Featured #2** · Team Ultron campus-intelligence prototype with energy monitoring and forecasting, anomaly detection, occupancy-aware recommendations, dashboards, and predictive-maintenance insights. The PS6 occupancy flow uses simulated data; it is not connected to or controlling real equipment. | [Live app](https://campuspulse-ai-web.onrender.com/) · [Source](https://github.com/pm5120-alt/campuspulse-ai-ultron-ps6) |
+| **SRM Socials** | **Featured #1** · Student-built campus platform for news, posts, stories, clubs, teammate discovery, events, and student services. | [Live platform](https://srm-socials.vercel.app/) · [Source](https://github.com/pm5120-alt/srm-socials) |
+| **PAWS PROTECT** | **Featured #2** · Team-led multilingual AR/VR rabies-awareness learning experience with 3D scenes, quizzes, missions, and progress tracking. | [Live demo](https://pm5120-alt.github.io/PAWS-PROTECT/) · [Source](https://github.com/pm5120-alt/PAWS-PROTECT) |
+| **CampusPulse AI / CampusIQ** | **Featured #3** · Team Ultron campus-intelligence prototype with energy monitoring and forecasting, anomaly detection, occupancy-aware recommendations, dashboards, and predictive-maintenance insights. The PS6 occupancy flow uses simulated data; it is not connected to or controlling real equipment. | [Live app](https://campuspulse-ai-web.onrender.com/) · [Source](https://github.com/pm5120-alt/campuspulse-ai-ultron-ps6) |
+| **Google Play Store Analytics** | **Featured #4** · Interactive Plotly dashboard using the supplied Play Store data to explore app categories, ratings, reviews, and scheduled investigations. | Project showcase; public dashboard access coming soon. |
 | **StudyForge AI** | Study assistant with study chat, planner, PDF notes, and presentation sections. | [Live app](https://studyforge-ai-blush.vercel.app/) · [Source](https://github.com/pm5120-alt/studyforge-ai) |
 | **LEADFORGE** | Team project exploring Agentic AI for lead generation and smarter sales workflows through AI-powered sales intelligence. | [Live preview](https://pm5120-alt.github.io/pm5120-alt/demos/#leadforge) · The Industry Games 2026 |
 | **Gesture Paint AI** | Hand-landmark tracking and gesture-based virtual painting with Python, OpenCV, and MediaPipe. | [Live preview](https://pm5120-alt.github.io/pm5120-alt/demos/#gesturepaint) · [Source](https://github.com/pm5120-alt/gesture-paint-ai) |
@@ -36,7 +38,7 @@ I enjoy building practical full-stack applications and learning through projects
 | **BookMySeat** | **ElevanceSkills internship · Full-stack project** — Django movie-ticket booking with discovery, seat reservations, payment/refund workflows, reviews, admin analytics, and ticket delivery. | [Live app](https://bookmyseat-demo-drmf.onrender.com/) · [Source](https://github.com/pm5120-alt/bookmyseat) |
 | **Campus Lost & Found** | Python desktop app for lost-item reporting, possible matches, ownership claims, and administrator review. | [Live preview](https://pm5120-alt.github.io/pm5120-alt/demos/#lostfound) · [Source](https://github.com/pm5120-alt/campus-lost-and-found) |
 
-*PAWS PROTECT, CampusPulse AI, StudyForge AI, BookMySeat, and FitForge AI link to hosted apps. Other entries link to interactive portfolio previews using sample data; they are not connected to production backends, accounts, sensors, or payment services.*
+*Live links open hosted apps where available. The Google Play Store Analytics dashboard is currently showcased without a public link. Interactive portfolio previews use sample data and are not connected to production backends, accounts, sensors, or payment services.*
 
 ## 🏅 Hackathons & experience
 

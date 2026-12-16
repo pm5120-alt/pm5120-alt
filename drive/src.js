@@ -561,7 +561,7 @@ void main(){
       0.38,
       0.18,
     );
-    label(scene, "0" + (i + 1) + "    /    09", x, 4.42, -4.79, 3, 0.74, c);
+    label(scene, String(i + 1).padStart(2, "0") + "    /    " + String(exhibits.length).padStart(2, "0"), x, 4.42, -4.79, 3, 0.74, c);
     label(scene, title, x, 3.04, -4.79, 9.23, 1.65, c);
     label(
       scene,
